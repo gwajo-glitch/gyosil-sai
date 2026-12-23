@@ -1,0 +1,75 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>이번 달 우리 반 이야기 - 설문 미리보기</title>
+<style>
+*{box-sizing:border-box}
+html{background:#f0ebf8}
+body{margin:0;color:#202124;font:16px/1.6 "Google Sans","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.page{background:#f0ebf8;padding:16px 16px 48px}
+.chat .page{border-radius:var(--radius,10px)}
+.col{max-width:720px;margin:0 auto}
+.bar{position:sticky;top:0;z-index:5;background:#f0ebf8;padding:8px 0 12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button,.go{font:inherit;font-weight:600;border-radius:6px;padding:8px 16px;min-height:44px;cursor:pointer;border:1px solid #bdb2da;background:#fff;color:#4c2f92}
+.seg button[aria-pressed=true],.go.main{background:#673ab7;border-color:#673ab7;color:#fff}
+.jump{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:4px}
+.jump a{color:#4c2f92;font-size:15px;padding:6px 0;text-underline-offset:3px}
+.card{background:#fff;border:1px solid #dadce0;border-radius:8px;padding:24px;margin-top:12px;scroll-margin-top:120px}
+.top{border-top:10px solid #673ab7}
+h1{font-size:30px;line-height:1.3;margin:0 0 12px;font-weight:500}
+.sec{padding:0;overflow:hidden}.sec h2{background:#673ab7;color:#fff;margin:0;padding:12px 24px;font-size:20px;font-weight:500}
+.sec div{padding:14px 24px}.sec p,.top p{margin:0}.sec p+p,.top p+p{margin-top:8px}
+section+section{margin-top:36px}
+fieldset{min-width:0;margin-inline:0}
+legend{float:left;width:100%;padding:0;font-size:17px;font-weight:500;margin-bottom:4px}
+legend+*{clear:both;display:block}
+.req{color:#c5221f}.new{display:inline-block;background:#e6f4ea;color:#0d652d;font-size:14px;font-weight:600;border-radius:4px;padding:1px 8px;margin-left:6px}
+.help{color:#5f6368;font-size:15px;margin:0 0 8px}
+.opts{padding-top:8px}
+.opts label{display:flex;gap:12px;align-items:flex-start;padding:8px 0;cursor:pointer}
+.opts input{width:20px;height:20px;margin:3px 0 0;accent-color:#673ab7;flex:none}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));column-gap:12px}
+.names+.rest.opts{border-top:1px solid #e8eaed;margin-top:4px;padding-top:4px}
+.etc{flex:1;min-width:0}
+input[type=text],textarea,select{font:inherit;color:inherit;width:100%;border:0;border-bottom:1px solid #80868b;background:#fff;padding:8px 0;border-radius:0}
+textarea{resize:vertical;min-height:72px}select{width:auto;min-width:200px;border:1px solid #80868b;border-radius:4px;padding:10px 12px;margin-top:8px}
+.etc input{padding:0 0 2px}
+.err{color:#c5221f;font-size:15px;margin:8px 0 0}.err:empty{display:none}.bad{border-color:#c5221f}
+.move{color:#4c2f92;background:#f6f2fd;border-radius:6px;font-size:15px;padding:8px 12px;margin:12px 0 0}
+.nav{display:flex;gap:12px;align-items:center;margin-top:20px}.nav span{color:#5f6368;margin-left:auto}
+:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
+@media(max-width:480px){.bar{position:static}.card{padding:18px 16px}.sec{padding:0}.sec h2,.sec div{padding-inline:16px}h1{font-size:26px}.names{grid-template-columns:1fr 1fr}}
+@media print{.bar,.nav{display:none}.card{break-inside:avoid}html,.page{background:#fff}.sec h2{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body><div class="page"><div class="col"><div class="bar"><div class="seg"><button id="all" aria-pressed="true">전체 질문 보기</button><button id="kid" aria-pressed="false">학생처럼 풀어 보기</button></div><nav class="jump" aria-label="묶음 바로 가기"></nav></div><form id="f" autocomplete="off"></form></div></div>
+<script>
+const S=[{"t": "이번 달 우리 반 이야기", "d": "정답은 없어요. 솔직하게 적어 주면 선생님이 여러분을 도울 수 있어요. 여기 적은 내용은 친구들에게 말하지 않아요. 다만 누군가 다치거나 위험한 일이라면, 도와줄 수 있는 어른과 함께 의논할 수 있어요.", "q": [{"n": 1, "t": "나의 이름을 골라 주세요.", "k": "드롭다운", "r": true, "o": ["1번 ○○○", "2번 ○○○", "3번 ○○○", "4번 ○○○", "5번 ○○○", "6번 ○○○", "7번 ○○○", "8번 ○○○", "9번 ○○○", "10번 ○○○", "11번 ○○○", "12번 ○○○", "13번 ○○○", "14번 ○○○", "15번 ○○○", "16번 ○○○", "17번 ○○○", "18번 ○○○", "19번 ○○○", "20번 ○○○", "21번 ○○○", "23번 ○○○", "24번 ○○○"], "d": "", "lim": 0, "new": false, "names": true}], "only": false}, {"t": "우리 반 친구", "d": "", "q": [{"n": 2, "t": "요즘 쉬는 시간이나 점심시간에 주로 함께 지내는 친구는 누구인가요? (5명까지)", "k": "체크박스", "r": true, "o": ["1번 ○○○", "2번 ○○○", "3번 ○○○", "4번 ○○○", "5번 ○○○", "6번 ○○○", "7번 ○○○", "8번 ○○○", "9번 ○○○", "10번 ○○○", "11번 ○○○", "12번 ○○○", "13번 ○○○", "14번 ○○○", "15번 ○○○", "16번 ○○○", "17번 ○○○", "18번 ○○○", "19번 ○○○", "20번 ○○○", "21번 ○○○", "23번 ○○○", "24번 ○○○", "혼자 있고 싶어서 혼자 지내요", "함께 있고 싶은데 혼자 지내요"], "d": "", "lim": 5, "new": true, "names": true}, {"n": 3, "t": "속상한 일이 생기면 우리 반에서 누구에게 말하고 싶나요? (2명까지)", "k": "체크박스", "r": true, "o": ["1번 ○○○", "2번 ○○○", "3번 ○○○", "4번 ○○○", "5번 ○○○", "6번 ○○○", "7번 ○○○", "8번 ○○○", "9번 ○○○", "10번 ○○○", "11번 ○○○", "12번 ○○○", "13번 ○○○", "14번 ○○○", "15번 ○○○", "16번 ○○○", "17번 ○○○", "18번 ○○○", "19번 ○○○", "20번 ○○○", "21번 ○○○", "23번 ○○○", "24번 ○○○", "아직 없어요"], "d": "", "lim": 2, "new": false, "names": true}, {"n": 4, "t": "앞으로 더 친해지고 싶은 친구가 있나요? (3명까지)", "k": "체크박스", "r": true, "o": ["1번 ○○○", "2번 ○○○", "3번 ○○○", "4번 ○○○", "5번 ○○○", "6번 ○○○", "7번 ○○○", "8번 ○○○", "9번 ○○○", "10번 ○○○", "11번 ○○○", "12번 ○○○", "13번 ○○○", "14번 ○○○", "15번 ○○○", "16번 ○○○", "17번 ○○○", "18번 ○○○", "19번 ○○○", "20번 ○○○", "21번 ○○○", "23번 ○○○", "24번 ○○○", "없어요"], "d": "", "lim": 3, "new": false, "names": true}, {"n": 5, "t": "요즘 혼자 있을 때가 많아 보여서 마음이 쓰이는 친구가 있나요? (3명까지)", "k": "체크박스", "r": true, "o": ["1번 ○○○", "2번 ○○○", "3번 ○○○", "4번 ○○○", "5번 ○○○", "6번 ○○○", "7번 ○○○", "8번 ○○○", "9번 ○○○", "10번 ○○○", "11번 ○○○", "12번 ○○○", "13번 ○○○", "14번 ○○○", "15번 ○○○", "16번 ○○○", "17번 ○○○", "18번 ○○○", "19번 ○○○", "20번 ○○○", "21번 ○○○", "23번 ○○○", "24번 ○○○", "없어요"], "d": "", "lim": 3, "new": false, "names": true}, {"n": 6, "t": "요즘 함께 있으면 조금 불편한 친구가 있나요? (3명까지)", "k": "체크박스", "r": true, "o": ["1번 ○○○", "2번 ○○○", "3번 ○○○", "4번 ○○○", "5번 ○○○", "6번 ○○○", "7번 ○○○", "8번 ○○○", "9번 ○○○", "10번 ○○○", "11번 ○○○", "12번 ○○○", "13번 ○○○", "14번 ○○○", "15번 ○○○", "16번 ○○○", "17번 ○○○", "18번 ○○○", "19번 ○○○", "20번 ○○○", "21번 ○○○", "23번 ○○○", "24번 ○○○", "없어요", "있지만 이름은 고르기 어려워요"], "d": "", "lim": 3, "new": true, "names": true}, {"n": 7, "t": "그 친구와 어떤 점이 불편한가요?", "k": "단답형", "r": false, "o": [], "d": "위에서 친구를 골랐다면 짧게 적어 주세요. 예) 3번 - 장난이 심해요", "lim": 0, "new": false}, {"n": 8, "t": "요즘 친구 사이에 속상하거나 걱정되는 일이 있나요?", "k": "객관식", "r": true, "o": ["없어요", "조금 있어요", "많이 있어요", "다른 친구가 힘들어하는 것을 봤어요"], "d": "", "lim": 0, "new": false, "go": {"없어요": 3, "조금 있어요": 2, "많이 있어요": 2, "다른 친구가 힘들어하는 것을 봤어요": 2}}], "only": false}, {"t": "친구 사이에 있었던 일", "d": "자세한 이야기는 뒤에서 글로 쓰거나 말로 할 수 있어요.", "q": [{"n": 9, "t": "어떤 일이었나요? 모두 골라 주세요.", "k": "체크박스", "r": true, "o": ["다투고 아직 화해하지 못했어요", "놀리거나 기분 나쁜 말을 해요", "나를 빼놓거나 모르는 척해요", "때리거나 밀거나 물건을 건드려요", "단톡방이나 게임, SNS에서 생긴 일이에요", "싫다고 해도 장난을 계속해요", "기타"], "d": "", "lim": 0, "new": false}], "only": true}, {"t": "학교에서의 나", "d": "요즘 내 마음과 가장 가까운 것을 골라 주세요.", "q": [{"n": 10, "t": "학교에 오는 것이 즐겁다.", "k": "객관식", "r": true, "o": ["전혀 아니다", "별로 아니다", "보통이다", "꽤 그렇다", "매우 그렇다"], "d": "", "lim": 0, "new": false}, {"n": 11, "t": "수업 내용을 잘 알아듣고 있다.", "k": "객관식", "r": true, "o": ["전혀 아니다", "별로 아니다", "보통이다", "꽤 그렇다", "매우 그렇다"], "d": "", "lim": 0, "new": false}, {"n": 12, "t": "우리 반 친구들은 내 말을 잘 들어주고 존중해 준다.", "k": "객관식", "r": true, "o": ["전혀 아니다", "별로 아니다", "보통이다", "꽤 그렇다", "매우 그렇다"], "d": "", "lim": 0, "new": false}, {"n": 13, "t": "실수하거나 속상한 일이 있어도 다시 기운을 낼 수 있다.", "k": "객관식", "r": true, "o": ["전혀 아니다", "별로 아니다", "보통이다", "꽤 그렇다", "매우 그렇다"], "d": "", "lim": 0, "new": false}, {"n": 14, "t": "지난 한 달 동안 외롭다고 느낀 적이 있나요?", "k": "객관식", "r": true, "o": ["전혀 없었어요", "가끔 있었어요", "자주 있었어요", "거의 매일 있었어요"], "d": "", "lim": 0, "new": true}], "only": false}, {"t": "우리 집 이야기", "d": "말하고 싶지 않은 것은 '말하고 싶지 않아요'를 골라도 괜찮아요.", "q": [{"n": 15, "t": "요즘 집에 있을 때 내 기분을 날씨로 나타내면 어떤가요?", "k": "객관식", "r": true, "o": ["맑음 (편안하고 기분이 좋아요)", "구름 조금 (평범하고 괜찮아요)", "흐림 (답답하거나 눈치가 보여요)", "비 (슬프거나 외로울 때가 많아요)", "천둥번개 (불안하거나 무서울 때가 있어요)", "말하고 싶지 않아요"], "d": "", "lim": 0, "new": false}, {"n": 16, "t": "이번 달 우리 집에 있었던 일을 모두 골라 주세요.", "k": "체크박스", "r": true, "o": ["가족과 즐거운 시간을 보냈어요", "칭찬이나 응원을 받았어요", "많이 혼났어요", "가족끼리 크게 다툰 일이 있었어요", "어른 없이 지내는 시간이 많았어요", "가족 중에 아프거나 힘든 사람이 있어요", "이사나 함께 사는 가족이 바뀌는 큰 변화가 있었어요", "특별한 일은 없었어요", "말하고 싶지 않아요", "기타"], "d": "", "lim": 0, "new": false}, {"n": 17, "t": "요즘 부모님(보호자)과 주로 어떤 일로 부딪히나요? (2개까지)", "k": "체크박스", "r": true, "o": ["거의 부딪히지 않아요", "공부, 숙제, 학원", "휴대폰, 게임, 유튜브", "형제자매와 다투는 일", "정리, 잠, 식사 같은 생활 습관", "친구나 용돈", "말하고 싶지 않아요", "기타"], "d": "", "lim": 2, "new": false}, {"n": 18, "t": "힘든 일이 있을 때 집에서 내 이야기를 가장 잘 들어주는 사람은 누구인가요?", "k": "체크박스", "r": true, "o": ["엄마", "아빠", "할머니나 할아버지", "형제자매", "다른 가족이나 어른", "말할 사람이 없어요", "말하고 싶지 않아요"], "d": "", "lim": 0, "new": false}, {"n": 19, "t": "집에서 마음이 힘들거나 걱정되는 일이 있나요?", "k": "객관식", "r": true, "o": ["없어요", "조금 있어요", "많이 있어요"], "d": "", "lim": 0, "new": false, "go": {"없어요": 6, "조금 있어요": 5, "많이 있어요": 5}}], "only": false}, {"t": "집에서 힘든 일", "d": "자세한 이야기는 뒤에서 글로 쓰거나 말로 할 수 있어요.", "q": [{"n": 20, "t": "집에서 무섭거나 몸을 다칠까 봐 걱정된 적이 있나요?", "k": "객관식", "r": true, "o": ["없어요", "한두 번 있어요", "자주 있어요", "말로 이야기하고 싶어요"], "d": "", "lim": 0, "new": false}], "only": true}, {"t": "요즘 내 마음", "d": "", "q": [{"n": 21, "t": "요즘 가장 많이 하는 고민은 무엇인가요? (2개까지)", "k": "체크박스", "r": true, "o": ["공부, 숙제, 학원", "친구", "가족", "외모나 몸", "휴대폰, 게임", "꿈이나 미래", "잠이나 건강", "고민이 없어요", "기타"], "d": "", "lim": 2, "new": false}, {"n": 22, "t": "선생님에게 더 알려 주고 싶은 고민이나 힘든 일이 있나요?", "k": "객관식", "r": true, "o": ["있어요. 글로 쓸래요", "있어요. 말로 할래요", "있지만 지금은 말하고 싶지 않아요", "없어요"], "d": "친구, 집, 공부, 내 마음 무엇이든 괜찮아요. 다른 친구가 걱정되는 일도 좋아요.", "lim": 0, "new": true, "go": {"있어요. 글로 쓸래요": 7, "있어요. 말로 할래요": 8, "있지만 지금은 말하고 싶지 않아요": 8, "없어요": 8}}], "only": false}, {"t": "내 이야기", "d": "", "q": [{"n": 23, "t": "무슨 일이 있었는지 편하게 알려 주세요.", "k": "장문형", "r": true, "o": [], "d": "누구와, 언제, 어디서, 무슨 일이 있었나요? 한 번이었나요, 자주 있나요? 그때 내 마음은 어땠나요? 생각나는 만큼만 써도 괜찮아요.", "lim": 0, "new": true}, {"n": 24, "t": "선생님이 어떻게 해 주면 좋을까요? 모두 골라 주세요.", "k": "체크박스", "r": true, "o": ["먼저 알고만 계세요", "선생님과 둘이 이야기하고 싶어요", "친구와 이야기할 수 있게 도와주세요", "자리나 모둠을 바꿀 때 생각해 주세요", "부모님께 내 마음을 전하는 걸 도와주세요", "잘 모르겠어요"], "d": "", "lim": 0, "new": true}], "only": true}, {"t": "마지막 한마디", "d": "", "q": [{"n": 25, "t": "요즘 내가 잘하고 있거나 노력하는 일을 한 가지 적어 주세요.", "k": "단답형", "r": false, "o": [], "d": "작은 일도 좋아요. 예) 숙제를 밀리지 않았다, 동생을 도와주었다", "lim": 0, "new": false}], "only": false}];
+const $=s=>document.querySelector(s),E=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function field(q){
+  const id='q'+q.n;
+  if(q.k==='단답형')return `<div class="opts"><input type="text" name="${id}" aria-label="${E(q.t)}" placeholder="내 답변"></div>`;
+  if(q.k==='장문형')return `<div class="opts"><textarea name="${id}" aria-label="${E(q.t)}" placeholder="내 답변"></textarea></div>`;
+  if(q.k==='드롭다운')return `<div class="opts"><select name="${id}" aria-label="${E(q.t)}"><option value="">선택</option>${q.o.map(o=>`<option>${E(o)}</option>`).join('')}</select></div>`;
+  const ty=q.k==='체크박스'?'checkbox':'radio';
+  const one=o=>`<label><input type="${ty}" name="${id}" value="${E(o)}">${o==='기타'?`<span>기타:</span><span class="etc"><input type="text" aria-label="기타 내용"></span>`:`<span>${E(o)}</span>`}</label>`;
+  const nm=q.o.filter(o=>o.includes('○')),rs=q.o.filter(o=>!o.includes('○'));
+  return nm.length?`<div class="opts names">${nm.map(one).join('')}</div><div class="opts rest">${rs.map(one).join('')}</div>`:`<div class="opts">${rs.map(one).join('')}</div>`;
+}
+$('#f').innerHTML=S.map((s,i)=>`<section id="s${i}">${i?`<div class="card sec"><h2>${E(s.t)}</h2>${s.d||s.only?`<div>${s.d?`<p>${E(s.d)}</p>`:''}${s.only?`<p class="help teacher">앞의 답에 따라 일부 학생에게만 나와요.</p>`:''}</div>`:''}</div>`:`<div class="card top"><h1>${E(s.t)}</h1><p>${E(s.d)}</p><p class="req">* 표시는 꼭 답해야 하는 질문이에요</p></div>`}${s.q.map(q=>`<fieldset class="card" id="c${q.n}"><legend>${q.n}. ${E(q.t)}${q.r?' <span class="req" aria-label="필수">*</span>':''}${q.new?'<span class="new teacher">바뀐 곳</span>':''}</legend>${q.d?`<p class="help">${E(q.d)}</p>`:'<span></span>'}${field(q)}<p class="err" role="alert"></p>${q.go?`<p class="move teacher">${Object.entries(q.go).map(([o,n])=>`‘${E(o)}’ → ${E(S[n].t)}`).join('<br>')}</p>`:''}</fieldset>`).join('')}<div class="nav" hidden></div></section>`).join('');
+$('.jump').innerHTML=S.map((s,i)=>`<a href="#s${i}">${i?E(s.t):'처음'}</a>`).join('');
+const val=q=>{const a=[...document.getElementsByName('q'+q.n)];return a[0].matches('[type=radio],[type=checkbox]')?a.filter(x=>x.checked).map(x=>x.value):a[0].value.trim()?[a[0].value.trim()]:[]};
+function check(q,must){const v=val(q),n=v.length,m=q.lim&&n>q.lim?`${q.lim}${q.t.includes('명까지')?'명':'개'}까지만 고를 수 있어요. (지금 ${n}${q.t.includes('명까지')?'명':'개'} 고름)`:must&&q.r&&!n?'꼭 답해야 하는 질문이에요.':'';const c=$('#c'+q.n);c.querySelector('.err').textContent=m;c.classList.toggle('bad',!!m);return !m}
+$('#f').addEventListener('input',e=>{const c=e.target.closest('fieldset');if(!c)return;const et=e.target.closest('.etc');if(et&&e.target.value)et.parentNode.querySelector('input').checked=true;check(S.flatMap(s=>s.q).find(q=>'c'+q.n===c.id))});
+$('#f').addEventListener('submit',e=>e.preventDefault());
+let kid=false,path=[0];
+function draw(move){
+  const cur=path.at(-1);$('#all').setAttribute('aria-pressed',!kid);$('#kid').setAttribute('aria-pressed',kid);$('.jump').hidden=kid;$('.jump').style.display=kid?'none':'';
+  document.querySelectorAll('.teacher').forEach(x=>x.hidden=kid);document.querySelectorAll('.teacher').forEach(x=>x.style.display=kid?'none':'');
+  S.forEach((s,i)=>{const el=$('#s'+i),n=el.querySelector('.nav');el.hidden=kid&&i!==cur;n.hidden=!kid;n.style.display=kid?'':'none';
+    if(kid)n.innerHTML=`${i?'<button type="button" class="go" data-a="b">뒤로</button>':''}<button type="button" class="go main" data-a="n">${i===S.length-1?'제출':'다음'}</button><span>${S.length}쪽 중 ${i+1}쪽</span>`});
+  if(move)$('.page').scrollIntoView();
+}
+$('#f').addEventListener('click',e=>{const a=e.target.dataset.a;if(!a)return;const i=path.at(-1);
+  if(a==='b'){path.pop();return draw(1)}
+  const bad=S[i].q.filter(q=>!check(q,true));if(bad.length)return $('#c'+bad[0].n).scrollIntoView({block:'center'});
+  if(i===S.length-1){e.target.parentNode.innerHTML='<p role="status" style="margin:0">끝까지 풀어 봤어요. 여기서 고른 답은 저장되거나 전송되지 않아요.</p>';return}
+  const g=S[i].q.find(q=>q.go);path.push(g?g.go[val(g)[0]]:i+1);draw(1)});
+$('#all').onclick=()=>{kid=false;draw(1)};$('#kid').onclick=()=>{kid=true;path=[0];draw(1)};draw();
+</script></body></html>
